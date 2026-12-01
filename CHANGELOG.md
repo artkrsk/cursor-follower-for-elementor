@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7 – December 1, 2026
+
+* improved: the stylesheet for integrations outside WordPress no longer carries Elementor-only rules, so it is lighter on pages without Elementor.
+
 ## 1.3.6 – November 24, 2026
 
 * improved: Elementor's cached styles and markup are now cleared once after an update, so changes in a new version show up on existing pages.
