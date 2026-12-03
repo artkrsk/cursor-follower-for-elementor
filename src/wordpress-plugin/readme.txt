@@ -4,7 +4,7 @@ Tags: cursor, custom cursor, cursor effects, mouse cursor, elementor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/cursor-follower-for-elementor/
@@ -109,6 +109,9 @@ Deactivate the plugin, or for conditional control use the "arts_cursor_follower/
 5. Portfolio: a "View Project" pill following the cursor across a card, live in the editor preview.
 
 == Changelog ==
+
+= 1.3.8 – December 3, 2026 =
+* added: Multiply and Screen blend modes for the cursor, its hints, link highlight and magnetic effect, so a coloured cursor keeps its true colour on light or dark sites.
 
 = 1.3.7 – December 1, 2026 =
 * improved: the stylesheet for integrations outside WordPress no longer carries Elementor-only rules, so it is lighter on pages without Elementor.
