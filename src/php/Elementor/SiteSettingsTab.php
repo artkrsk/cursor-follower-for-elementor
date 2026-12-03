@@ -171,6 +171,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => esc_html__( 'Normal', 'cursor-follower-for-elementor' ),
 					'difference' => esc_html__( 'Difference', 'cursor-follower-for-elementor' ),
 					'exclusion'  => esc_html__( 'Exclusion', 'cursor-follower-for-elementor' ),
+					'multiply'   => esc_html__( 'Multiply', 'cursor-follower-for-elementor' ),
+					'screen'     => esc_html__( 'Screen', 'cursor-follower-for-elementor' ),
 				),
 				'default'   => 'normal',
 				// On the kit wrapper rather than the cursor, like Size — but for a
@@ -309,6 +311,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => esc_html__( 'Normal', 'cursor-follower-for-elementor' ),
 					'difference' => esc_html__( 'Difference', 'cursor-follower-for-elementor' ),
 					'exclusion'  => esc_html__( 'Exclusion', 'cursor-follower-for-elementor' ),
+					'multiply'   => esc_html__( 'Multiply', 'cursor-follower-for-elementor' ),
+					'screen'     => esc_html__( 'Screen', 'cursor-follower-for-elementor' ),
 				),
 				'default'              => 'normal',
 				'selectors_dictionary' => array(
@@ -316,6 +320,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => 'normal',
 					'difference' => 'difference',
 					'exclusion'  => 'exclusion',
+					'multiply'   => 'multiply',
+					'screen'     => 'screen',
 				),
 				'selectors'            => array(
 					'{{WRAPPER}} .arts-cursor' => '--arts-cursor-hint-blend-mode: {{VALUE}};',
@@ -648,6 +654,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => esc_html__( 'Normal', 'cursor-follower-for-elementor' ),
 					'difference' => esc_html__( 'Difference', 'cursor-follower-for-elementor' ),
 					'exclusion'  => esc_html__( 'Exclusion', 'cursor-follower-for-elementor' ),
+					'multiply'   => esc_html__( 'Multiply', 'cursor-follower-for-elementor' ),
+					'screen'     => esc_html__( 'Screen', 'cursor-follower-for-elementor' ),
 				),
 				'default'              => 'inherit',
 				'selectors_dictionary' => array(
@@ -655,6 +663,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => 'normal',
 					'difference' => 'difference',
 					'exclusion'  => 'exclusion',
+					'multiply'   => 'multiply',
+					'screen'     => 'screen',
 				),
 				'selectors'            => array(
 					'{{WRAPPER}} .arts-cursor[data-cursor-highlight]' => '--arts-cursor-blend-mode: {{VALUE}};',
@@ -800,6 +810,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => esc_html__( 'Normal', 'cursor-follower-for-elementor' ),
 					'difference' => esc_html__( 'Difference', 'cursor-follower-for-elementor' ),
 					'exclusion'  => esc_html__( 'Exclusion', 'cursor-follower-for-elementor' ),
+					'multiply'   => esc_html__( 'Multiply', 'cursor-follower-for-elementor' ),
+					'screen'     => esc_html__( 'Screen', 'cursor-follower-for-elementor' ),
 				),
 				'default'              => 'inherit',
 				'selectors_dictionary' => array(
@@ -807,6 +819,8 @@ class SiteSettingsTab extends Tab_Base {
 					'normal'     => 'normal',
 					'difference' => 'difference',
 					'exclusion'  => 'exclusion',
+					'multiply'   => 'multiply',
+					'screen'     => 'screen',
 				),
 				'selectors'            => array(
 					'{{WRAPPER}} .arts-cursor[data-cursor-magnetic]' => '--arts-cursor-blend-mode: {{VALUE}};',
