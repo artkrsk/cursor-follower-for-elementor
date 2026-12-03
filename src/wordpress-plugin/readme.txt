@@ -32,7 +32,7 @@ Velum, my portfolio theme for architects and studios, uses this plugin for its c
 * **Text and icon hints.** A pill follows the cursor across linked images, portfolio cards and slides. Change the wording per widget, or swap the text for any Elementor icon, SVG included.
 * **Drag hints for carousels.** Three styles: a text pill that grows arrows as you drag, the same pill with its arrows always out, or arrows only with a dot that stands in for the native cursor once you press.
 * **Elastic squash and click feedback.** The cursor stretches along its own movement and dips when pressed. Both optional, both tunable.
-* **Blend modes.** Difference and exclusion, per state, so the cursor stays readable over photos and dark sections.
+* **Blend modes.** Difference, exclusion, multiply and screen, per state, so the cursor stays readable over photos and dark sections.
 * **Loading state.** A spinner takes over the cursor while something is in flight. Developers can toggle it from JavaScript, along with a busy-pointer state.
 
 = Built for Elementor, not "compatible with page builders" =
