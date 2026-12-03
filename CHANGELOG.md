@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.8 – December 3, 2026
+
+* added: Multiply and Screen blend modes for the cursor, its hints, link highlight and magnetic effect, so a coloured cursor keeps its true colour on light or dark sites.
+
 ## 1.3.7 – December 1, 2026
 
 * improved: the stylesheet for integrations outside WordPress no longer carries Elementor-only rules, so it is lighter on pages without Elementor.
