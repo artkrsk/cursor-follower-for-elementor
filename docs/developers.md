@@ -269,6 +269,14 @@ add_filter( 'arts_cursor_follower/enabled', fn( $on ) => $on && ! is_checkout() 
 
 Evaluated once per request, before output. A disabled request prints no gate and no globals, and `<html>` still gets `no-cursor-follower` (via `language_attributes`), so the class contract stays total — to your CSS, a filtered page is a touch page. The Elementor editor preview ignores the filter; it always shows the cursor.
 
+A theme that runs its own cursor turns the plugin off for the whole site, the editor preview included:
+
+```php
+add_filter( 'arts_cursor_follower/plugin_enabled', '__return_false' );
+```
+
+The filter is read once, on `after_setup_theme`: add it from a plugin file or the theme's `functions.php`, not from a later hook. While it returns false the plugin wires nothing: no gate, no globals, no `<html>` class, no Site Settings tab, no widget controls and no editor bridge. The `has-cursor-follower` / `no-cursor-follower` classes are then the theme's to set.
+
 ### Reduced motion
 
 The cursor is decoration, so a visitor whose system asks for reduced motion gets the native cursor and no follower. The pointer media query that decides whether the cursor runs gains ` and (prefers-reduced-motion: no-preference)`, which the browser evaluates: one cached page serves both visitors, the engine is never downloaded for one who asks for reduced motion, and the cursor starts and stops when the system setting changes, without a reload. To your CSS such a visitor is a touch visitor: `no-cursor-follower` on `<html>`.
