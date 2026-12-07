@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.9 – December 7, 2026
+
+* added: themes that ship their own cursor can now switch this plugin off completely, including in the Elementor editor preview, with the arts_cursor_follower/plugin_enabled filter.
+
 ## 1.3.8 – December 3, 2026
 
 * added: Multiply and Screen blend modes for the cursor, its hints, link highlight and magnetic effect, so a coloured cursor keeps its true colour on light or dark sites.

@@ -4,7 +4,7 @@ Tags: cursor, custom cursor, cursor effects, mouse cursor, elementor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/cursor-follower-for-elementor/
@@ -110,7 +110,7 @@ Deactivate the plugin, or for conditional control use the "arts_cursor_follower/
 
 == Changelog ==
 
-= 1.3.9 =
+= 1.3.9 – December 7, 2026 =
 * added: themes that ship their own cursor can now switch this plugin off completely, including in the Elementor editor preview, with the arts_cursor_follower/plugin_enabled filter.
 
 = 1.3.8 – December 3, 2026 =
