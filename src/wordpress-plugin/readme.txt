@@ -110,6 +110,10 @@ Deactivate the plugin, or for conditional control use the "arts_cursor_follower/
 
 == Changelog ==
 
+= 1.3.10 =
+* fixed: the cursor circle no longer looks blurry in Safari while it grows over links and buttons.
+* fixed: a button pulled by the magnetic effect no longer shows a doubled or stale copy of its content in Safari.
+
 = 1.3.9 – December 7, 2026 =
 * added: themes that ship their own cursor can now switch this plugin off completely, including in the Elementor editor preview, with the arts_cursor_follower/plugin_enabled filter.
 
