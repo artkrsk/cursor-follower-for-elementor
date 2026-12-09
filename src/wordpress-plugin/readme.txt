@@ -4,7 +4,7 @@ Tags: cursor, custom cursor, cursor effects, mouse cursor, elementor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.9
+Stable tag: 1.3.10
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/cursor-follower-for-elementor/
@@ -110,7 +110,7 @@ Deactivate the plugin, or for conditional control use the "arts_cursor_follower/
 
 == Changelog ==
 
-= 1.3.10 =
+= 1.3.10 – December 9, 2026 =
 * fixed: the cursor circle no longer looks blurry in Safari while it grows over links and buttons.
 * fixed: a button pulled by the magnetic effect no longer shows a doubled or stale copy of its content in Safari.
 
