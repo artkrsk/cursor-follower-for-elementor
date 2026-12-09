@@ -217,10 +217,10 @@ describe('borderWidthCss', () => {
     expect(borderWidthCss('0.5rem')).toBe('0.5rem')
   })
 
-  /** Optical constancy lives in the stylesheet (box-shadow divides the width var
-      by the scale var), so without an explicit payload width the engine must
-      write NOTHING — an inline var here would beat every kit rule and kill the
-      per-state Border Width controls. */
+  /** The stylesheet draws the stroke at the size it shows (the scale grows the
+      box), so without an explicit payload width the engine must write NOTHING —
+      an inline var here would beat every kit rule and kill the per-state Border
+      Width controls. */
   it('writes nothing without an explicit width, leaving the var to kit CSS', () => {
     expect(borderWidthCss(undefined)).toBeNull()
   })

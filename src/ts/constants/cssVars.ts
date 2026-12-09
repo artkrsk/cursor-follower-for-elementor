@@ -30,7 +30,9 @@ export const BORDER_WIDTH_VAR = '--arts-cursor-border-width'
 export const SIZE_VAR = '--arts-cursor-size'
 
 /** Engine channels: written only by effects/suite.ts, read only by the
-    `arts-cursor` layer's transitions. Nothing outside the engine sets these. */
+    `arts-cursor` layer, which multiplies the follower's width/height by them
+    (never a `scale` above 1: see _cursor.scss). Nothing outside the engine
+    sets these. */
 export const SCALE_VAR = '--arts-cursor-scale'
 export const SCALE_PRESSED_VAR = '--arts-cursor-scale-pressed'
 

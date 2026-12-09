@@ -89,30 +89,34 @@
   // --arts-cursor-scale/-scale-pressed are @property-registered and set
   // on this element by effects; --arts-cursor-shape-width/-height are set on the
   // root and inherit here (absent → the circle's --arts-cursor-size).
+  //
+  // The scale grows the BOX, never a `scale` above 1: WebKit rasterizes a
+  // composited layer at its layout size and stretches that bitmap for `scale`,
+  // so a 15px circle scaled ×5 painted blurry for the whole grow, and for good
+  // while a backdrop-filter (`blur(0px)` included) kept the layer composited.
+  // Grown through width/height it is painted at the size it shows. `scale`
+  // stays only for the loading collapse below, which never goes above 1.
   .arts-cursor__follower {
     position: absolute;
     top: 0;
     left: 0;
     translate: -50% -50%;
-    width: var(--arts-cursor-shape-width, var(--arts-cursor-size, #{tokens.$size-fallback}));
-    height: var(--arts-cursor-shape-height, var(--arts-cursor-size, #{tokens.$size-fallback}));
+    width: calc(
+      var(--arts-cursor-shape-width, var(--arts-cursor-size, #{tokens.$size-fallback})) *
+        var(--arts-cursor-scale) * var(--arts-cursor-scale-pressed)
+    );
+    height: calc(
+      var(--arts-cursor-shape-height, var(--arts-cursor-size, #{tokens.$size-fallback})) *
+        var(--arts-cursor-scale) * var(--arts-cursor-scale-pressed)
+    );
     border-radius: 999px;
 
     // Border colour defaults to the FILL (so a filled shape — pill or dot — has
     // no stray ring), then to #808080 when there's no fill — a neutral grey
     // rather than currentColor, which renders invisible on dark themes. An
-    // explicit payload borderColor overrides both.
-    // The width divides by the scale so the stroke stays optically constant while
-    // the circle grows. The registered var flips instantly (nothing transitions
-    // it), so box-shadow interpolates between settled endpoints — the max() floors
-    // the scale-0 endpoint (button collapse), which would otherwise sit at
-    // calc-infinity and flood the ring solid for the whole shrink/grow transition.
-    // Below 0.25 the cursor is too small for the thickness error to read.
-    // Compensating HERE rather than in the engine is what lets kit CSS re-declare
-    // the width var per state — an engine-written inline value would beat every
-    // kit rule.
-    box-shadow: inset 0 0 0
-      calc(var(--arts-cursor-border-width, 1px) / max(var(--arts-cursor-scale, 1), 0.25))
+    // explicit payload borderColor overrides both. The box is drawn at the size
+    // it shows, so the width is the stroke as authored at every scale.
+    box-shadow: inset 0 0 0 var(--arts-cursor-border-width, 1px)
       var(--arts-cursor-border-color, var(--arts-cursor-background-color, #808080));
     background-color: var(--arts-cursor-background-color, transparent);
 
@@ -123,7 +127,10 @@
     // Prefixed first (Safari < 18); nothing in the build autoprefixes.
     -webkit-backdrop-filter: var(--arts-cursor-backdrop-filter, none);
     backdrop-filter: var(--arts-cursor-backdrop-filter, none);
-    scale: calc(var(--arts-cursor-scale) * var(--arts-cursor-scale-pressed));
+
+    // The resting endpoint of the loading collapse, stated so its grow-back
+    // leg interpolates from a number rather than from `none`.
+    scale: 1;
     transition:
       scale tokens.$motion,
       width tokens.$motion,
@@ -137,15 +144,18 @@
   // The shrink half of the same deal as the wrapper, except the collapsed state
   // arrives as a NUMBER in --arts-cursor-scale (the button-collapse rule in
   // Options.php resolves to 0) and no selector can read a custom property's
-  // value — so effects/suite.ts raises this attribute alongside the var. One
-  // attribute of specificity over the base rule, so it governs while set; the
-  // recompute that resolves a non-zero scale drops it in the same pass, handing
-  // the grow leg back to the back-out.
+  // value — so effects/suite.ts raises this attribute alongside the var. The
+  // zero reaches the box, so the flattened curve rides width/height: unlike
+  // `scale`, a box can't go negative, but the back-out would still bottom out
+  // early and sit at zero for the rest of the leg. One attribute of specificity
+  // over the base rule, so it governs while set; the recompute that resolves a
+  // non-zero scale drops it in the same pass, handing the grow leg back to the
+  // back-out.
   .arts-cursor[data-cursor-collapsed] .arts-cursor__follower {
     transition:
-      scale tokens.$motion-collapse,
-      width tokens.$motion,
-      height tokens.$motion,
+      scale tokens.$motion,
+      width tokens.$motion-collapse,
+      height tokens.$motion-collapse,
       background-color tokens.$motion,
       box-shadow tokens.$motion,
       -webkit-backdrop-filter tokens.$motion,
@@ -165,10 +175,7 @@
       var(--arts-cursor-background-color, transparent)
     );
     box-shadow: inset 0 0 0
-      calc(
-        var(--arts-cursor-hint-border-width, var(--arts-cursor-border-width, 1px)) /
-          max(var(--arts-cursor-scale, 1), 0.25)
-      )
+      var(--arts-cursor-hint-border-width, var(--arts-cursor-border-width, 1px))
       var(
         --arts-cursor-hint-border-color,
         var(
@@ -188,11 +195,13 @@
 
   // Loading enter: the circle steps aside by collapsing to zero FIRST — the
   // spinner's grow (_parts.scss) waits out this leg via transition-delay. A
-  // literal override, not the calc(): --arts-cursor-scale keeps carrying
-  // whatever the merged payload (a loading({size}) session included) wants
-  // for the moment loading ends. Fill/border ride along untouched — at scale
-  // 0 they're invisible regardless, so there's no separate fade to keep in
-  // sync. Same restatement deal as [data-cursor-collapsed] above.
+  // `scale` over the box, not the box itself: --arts-cursor-scale keeps sizing
+  // the box for whatever the merged payload (a loading({size}) session
+  // included) wants the moment loading ends, and shrinking toward 0 never
+  // stretches the raster the way growing does. Fill/border ride along
+  // untouched — at scale 0 they're invisible regardless, so there's no
+  // separate fade to keep in sync. Same restatement deal as
+  // [data-cursor-collapsed] above.
   .arts-cursor[data-cursor-loading] .arts-cursor__follower {
     scale: 0;
     transition:
@@ -206,8 +215,8 @@
   }
 
   // Loading exit: the transient tail (effects/suite.ts holds this attribute
-  // up after data-cursor-loading drops). The circle grows back to its
-  // ordinary var-driven scale from the base rule — this only delays the leg
+  // up after data-cursor-loading drops). The circle grows back to the base
+  // rule's `scale: 1` around its box — this only delays the leg
   // by one collapse-duration so the spinner shrinks out of the way first.
   // $motion and $motion-collapse share --arts-cursor-duration, so the delay
   // is exactly the spinner's collapse time, no second constant to sync.
@@ -229,24 +238,32 @@
   // so its snug-fitted arrows/dot never get pinched. Both clamps bound the
   // pressScale shrink to ±½ a padX (the long axis owns the wide padding in
   // both orientations) — each end keeps at least ¾ of its padding — and
-  // dropping scale-pressed leaves the plain circle pressing as before.
+  // dropping scale-pressed leaves the plain circle pressing as before. The
+  // payload's scale still multiplies the pressed box, as it does at rest.
   .arts-cursor[data-cursor-shape='pill'][data-cursor-pressed] .arts-cursor__follower {
-    scale: var(--arts-cursor-scale);
+    width: calc(var(--arts-cursor-shape-width) * var(--arts-cursor-scale));
+    height: calc(var(--arts-cursor-shape-height) * var(--arts-cursor-scale));
   }
 
   .arts-cursor[data-cursor-shape-axis='x'][data-cursor-pressed] .arts-cursor__follower {
-    width: clamp(
-      calc(var(--arts-cursor-shape-width) - var(--arts-cursor-hint-padding-x) * 0.5),
-      calc(var(--arts-cursor-shape-width) * var(--arts-cursor-scale-pressed)),
-      calc(var(--arts-cursor-shape-width) + var(--arts-cursor-hint-padding-x) * 0.5)
+    width: calc(
+      clamp(
+          calc(var(--arts-cursor-shape-width) - var(--arts-cursor-hint-padding-x) * 0.5),
+          calc(var(--arts-cursor-shape-width) * var(--arts-cursor-scale-pressed)),
+          calc(var(--arts-cursor-shape-width) + var(--arts-cursor-hint-padding-x) * 0.5)
+        ) *
+        var(--arts-cursor-scale)
     );
   }
 
   .arts-cursor[data-cursor-shape-axis='y'][data-cursor-pressed] .arts-cursor__follower {
-    height: clamp(
-      calc(var(--arts-cursor-shape-height) - var(--arts-cursor-hint-padding-x) * 0.5),
-      calc(var(--arts-cursor-shape-height) * var(--arts-cursor-scale-pressed)),
-      calc(var(--arts-cursor-shape-height) + var(--arts-cursor-hint-padding-x) * 0.5)
+    height: calc(
+      clamp(
+          calc(var(--arts-cursor-shape-height) - var(--arts-cursor-hint-padding-x) * 0.5),
+          calc(var(--arts-cursor-shape-height) * var(--arts-cursor-scale-pressed)),
+          calc(var(--arts-cursor-shape-height) + var(--arts-cursor-hint-padding-x) * 0.5)
+        ) *
+        var(--arts-cursor-scale)
     );
   }
 }
