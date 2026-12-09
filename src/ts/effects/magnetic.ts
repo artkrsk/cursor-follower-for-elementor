@@ -153,7 +153,7 @@ export function createMagnetic(args: {
   let hold = 0
 
   /** Elements easing home after their engagement was taken over by another —
-      each keeps its transition/will-change overrides until it arrives, then
+      each keeps its transition override until it arrives, then
       hands its inline styles back. Slider dots sit next to each other, so a
       neighbouring engagement must not cut the release bounce short. Each entry
       carries its own `hold` for the same reason the active element does. */
@@ -183,7 +183,6 @@ export function createMagnetic(args: {
     el.style.translate = ''
     el.style.scale = ''
     el.style.removeProperty('transition')
-    el.style.removeProperty('will-change')
     for (const waiter of returnWaiters) {
       waiter.pending.delete(el)
       if (waiter.pending.size === 0) {
@@ -306,11 +305,10 @@ export function createMagnetic(args: {
         // shrink eases in sync with the ring's own pressed transition.
         `translate 0s, scale ${options.animation.duration}s ${options.animation.easing ?? DEFAULT_EASING}`
       )
-      // Own compositor layer for the per-frame pull writes below — without it
-      // every write re-rasters the element's area in its containing layer. No
-      // new containing block: the inline `translate` the pull writes creates
-      // the same one from the first tick anyway.
-      el.style.willChange = 'translate'
+      // No `will-change`: Safari, given a layer of its own for a pulled
+      // element, kept a stale copy of its content (a burger's rotated X line
+      // doubled) until something repainted it. Re-rastering a button-sized
+      // area per frame of the pull costs less than that.
       restingScale = elementScale ?? null
       writeScale(restingScale, pressedScale)
       strength = pullStrength
