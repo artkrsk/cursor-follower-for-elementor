@@ -200,9 +200,9 @@ export const resolveAppearance = (
 }
 
 /** Explicit payload width, written inline so it beats kit CSS; null otherwise.
-    Optical constancy under scaling lives in the stylesheet — box-shadow divides
-    the width var by the scale var — so there is nothing to compensate here, and
-    kit rules may re-declare the var per state. */
+    The scale grows the follower's box rather than transforming it, so the
+    stroke shows as authored at every size: nothing to compensate here, and kit
+    rules may re-declare the var per state. */
 export const borderWidthCss = (width: number | string | undefined): string | null => {
   if (width !== undefined) {
     return typeof width === 'number' ? `${width}px` : width
@@ -860,6 +860,9 @@ export function createEffectsSuite(args: {
       spinnerActivity.stop()
       root.removeAttribute(LOADING_ATTR)
       root.removeAttribute(LOADING_OUT_ATTR)
+      // The press factor sizes the follower's box, and adopted markup outlives
+      // the suite: left inline, it would skew the next suite's offsetWidth base.
+      setPressed(false)
       recompute()
       html.classList.remove(HTML_NO_NATIVE, HTML_PROGRESS, HTML_PRESS_DOT)
     }

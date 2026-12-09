@@ -1354,6 +1354,19 @@ describe('dispose', () => {
     expect(html.classList.contains(HTML_NO_NATIVE)).toBe(false)
   })
 
+  /** The press factor sizes the follower's box, and adopted markup outlives the
+      suite: a factor left inline would shrink the next suite's measured base. */
+  it('clears the press channel when torn down mid-press', () => {
+    const suite = build()
+    suite.setPressed(true)
+
+    suite.dispose()
+
+    expect(refs.root.hasAttribute(PRESSED_ATTR)).toBe(false)
+    expect(cssVar(refs.follower as HTMLElement, SCALE_PRESSED_VAR)).toBe('')
+    expect(cssVar(refs.root, PRESS_VAR)).toBe('')
+  })
+
   /** A session handle can outlive the engine — a loader released after teardown
       must be inert, not a splice into a list dispose already emptied. */
   it('tolerates a release arriving after dispose', () => {
