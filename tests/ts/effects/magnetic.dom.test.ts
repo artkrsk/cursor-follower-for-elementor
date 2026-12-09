@@ -156,14 +156,14 @@ describe('engage', () => {
     expect(controller.engaged).toBe(true)
   })
 
-  /** The pull rewrites `translate` every frame; without its own layer the
-      browser re-rasters the element's area on every write. */
-  it('promotes the element onto its own compositor layer for the pull', () => {
+  /** Safari kept a stale copy of a promoted element's content (a burger's
+      rotated X line doubled), so the pull re-rasters in place instead. */
+  it('does not promote the element onto its own compositor layer', () => {
     const s = state()
 
     trap({ state: s }).engage(el, 1, entry())
 
-    expect(el.style.willChange).toBe('translate')
+    expect(el.style.willChange).toBe('')
   })
 
   /** Slider dots sit next to each other: hopping to a neighbour must not cut
@@ -210,7 +210,6 @@ describe('engage', () => {
     expect(first.style.transition).toBe(
       'translate 0s, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)'
     )
-    expect(first.style.willChange).toBe('translate')
   })
 })
 
