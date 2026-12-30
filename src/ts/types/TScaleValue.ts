@@ -11,5 +11,4 @@
  * Everything resolves to a ratio of the base cursor size.
  */
 export type TScaleValue =
-  | string
-  | { ref: 'cursor' | 'target'; factor?: number; min?: string; max?: string }
+  string | { ref: 'cursor' | 'target'; factor?: number; min?: string; max?: string }
