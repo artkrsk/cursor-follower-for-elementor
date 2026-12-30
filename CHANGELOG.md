@@ -2,68 +2,73 @@
 
 ## 1.3.10 – December 9, 2026
 
-* fixed: the cursor circle no longer looks blurry in Safari while it grows over links and buttons.
-* fixed: a button pulled by the magnetic effect no longer shows a doubled or stale copy of its content in Safari.
+* fixed: the cursor circle looked blurry in Safari while it grew over links and buttons.
+* fixed: a magnetic button could show a doubled copy of its content in Safari.
 
 ## 1.3.9 – December 7, 2026
 
-* added: themes that ship their own cursor can now switch this plugin off completely, including in the Elementor editor preview, with the arts_cursor_follower/plugin_enabled filter.
+* added: the arts_cursor_follower/plugin_enabled filter lets a theme turn the plugin off.
 
 ## 1.3.8 – December 3, 2026
 
-* added: Multiply and Screen blend modes for the cursor, its hints, link highlight and magnetic effect, so a coloured cursor keeps its true colour on light or dark sites.
+* added: Multiply blend mode, so a colored cursor keeps its color on light sites.
+* added: Screen blend mode, so a colored cursor keeps its color on dark sites.
 
 ## 1.3.7 – December 1, 2026
 
-* improved: the stylesheet for integrations outside WordPress no longer carries Elementor-only rules, so it is lighter on pages without Elementor.
+* improved: a lighter stylesheet for integrations that run the cursor without Elementor.
 
 ## 1.3.6 – November 24, 2026
 
-* improved: Elementor's cached styles and markup are now cleared once after an update, so changes in a new version show up on existing pages.
-* fixed: a cursor setting on an element that the cursor cannot read no longer breaks the cursor on that element or stops it from starting.
+* improved: Elementor's cache is cleared once after an update, so pages show what changed.
+* improved: confirmed compatibility with WordPress 7.2.
+* fixed: an unreadable cursor setting could break the cursor or keep it from starting.
 
 ## 1.3.5 – November 16, 2026
 
-* added: the cursor follower now stays off for visitors whose system asks for reduced motion, leaving the regular cursor in place, and follows that setting when it changes, without a reload. Developers can switch this off with the arts/reduced_motion/enabled filter.
+* added: visitors whose system asks for reduced motion now keep their regular cursor.
+* added: the arts/reduced_motion/enabled filter to show the cursor to them anyway.
 
 ## 1.3.4 – November 10, 2026
 
-* fixed: the cursor no longer jitters backwards for a moment when it first appears on the page.
+* fixed: the cursor could jerk backwards for a moment as it started to move.
 
 ## 1.3.3 – November 2, 2026
 
-* fixed: the cursor now picks up your Elementor Site Settings and per-widget Cursor Effects when Elementor is network-activated on a multisite.
+* fixed: cursor settings were missing when Elementor was network-activated on a multisite.
 
 ## 1.3.2 – October 27, 2026
 
-* improved: the cursor's first mouse movement no longer causes a brief slowdown on large pages.
+* improved: the first mouse movement no longer causes a brief slowdown on large pages.
 
 ## 1.3.1 – October 13, 2026
 
-* added: integrations outside WordPress can now start, load on demand and cleanly tear down the cursor through createCursorApp and createCursorGate, with ready-to-use ESM, type and style builds.
+* added: createCursorApp() and createCursorGate() run the cursor outside WordPress.
 
 ## 1.3.0 – September 24, 2026
 
-* improved: cursor effects initialize more smoothly on pages with many interactive elements.
-* improved: the loading spinner stops using resources once it disappears.
-* fixed: the cursor now stays aligned with sticky and fixed buttons and carousel arrows while you scroll.
+* added: suspendTargets() lets integrations pause hover effects, as in page transitions.
+* improved: cursor effects start more smoothly on pages with many interactive elements.
+* improved: the loading spinner stops using resources as soon as it disappears.
+* fixed: the cursor drifted off sticky and fixed magnetic buttons while the page scrolled.
 
 ## 1.2.0 – September 20, 2026
 
-* added: integrations can now drive drag cursor feedback from their real gesture state, including the pressed state before a drag begins.
-* added: integrations can safely observe cursor initialization, replacement and teardown through window.artsCursor.
-* improved: the cursor now refreshes automatically after a click changes content beneath a stationary pointer, so effects update immediately on menus, tabs and similar controls.
-* improved: reduced Chromium style work while using the press-dot drag cursor on pages that add or replace content.
-* fixed: a magnetic target with a custom Element Scale no longer makes the cursor shrink again when it is pressed or another effect updates.
+* added: bindDrag() lets integrations show drag feedback from their own gesture state.
+* added: the press option changes an element's cursor while the mouse button is held.
+* added: window.artsCursor.observe() tells integrations when the cursor starts or stops.
+* improved: the cursor updates after a click changes what is under it, as in menus.
+* improved: the plugin no longer slows down content changes on large pages in Chrome.
+* fixed: the cursor could shrink twice on a magnetic element with a custom Element Scale.
 
 ## 1.1.0 – August 17, 2026
 
-* added: a refresh() method — a host that swaps content under a resting pointer (a lightbox changing slides) can ask the cursor to re-resolve what it is hovering.
-* improved: the loading spinner now takes over through a sequenced scale swap — the circle shrinks away, the spinner grows in already spinning — instead of an abrupt cross-fade.
-* improved: the lightbox cursor controls moved into their own Cursor Effects section beside Elementor's Lightbox settings.
-* fixed: the cursor drew underneath the admin bar, popups and replacement lightboxes; it now draws above every overlay, the way the real pointer does.
-* fixed: crossing into an embedded iframe (a video, a map) left the ring parked over the embed holding the last hover state; it now folds away and returns when the pointer resurfaces.
-* fixed: an arrows-only drag pill kept the previous hover's text or icon visible inside the arrows.
+* added: refresh() updates the cursor when content changes under a resting pointer.
+* improved: the circle shrinks away before the loading spinner grows in.
+* improved: lightbox cursor settings have their own Cursor Effects section.
+* fixed: the cursor was hidden under the admin bar, popups and some lightboxes.
+* fixed: the cursor stayed over an embedded video or map after the pointer moved into it.
+* fixed: text or an icon from the previous element could stay between the drag arrows.
 
 ## 1.0.4 – August 13, 2026
 
@@ -71,17 +76,16 @@
 
 ## 1.0.3 – August 13, 2026
 
-* added: an Element Scale setting under Magnetic — the magnetized element itself can now shrink or grow slightly while the cursor holds it.
+* added: Element Scale setting under Magnetic to shrink or grow the held element.
 
 ## 1.0.2 – August 11, 2026
 
-* improved: the no-cursor-follower class is no longer added on admin screens, where WordPress puts its own class on the same tag.
 * improved: now requires WordPress 6.2 or newer.
-* fixed: the no-cursor-follower class being dropped from the html tag when another plugin adds a class to it as well.
+* fixed: the no-cursor-follower class was lost when another plugin set an html class.
 
 ## 1.0.1 – August 11, 2026
 
-* fixed: the cursor briefly jumping to a wrong position on the first magnetic hover after scrolling, when the target sits inside a fixed or sticky container such as a sticky header.
+* fixed: the cursor jumped on the first magnetic hover after scrolling in a sticky header.
 
 ## 1.0.0 – August 11, 2026
 
