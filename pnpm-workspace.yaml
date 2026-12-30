@@ -25,8 +25,3 @@ minimumReleaseAgeExclude:
   - '@fallow-cli/win32-x64-msvc@3.8.0'
   - fallow@3.8.0
   - happy-dom@20.11.1
-overrides:
-  # archiver still asks for readdir-glob 3, whose minimatch 10 has open advisories;
-  # readdir-glob 4 is the same code on minimatch 11. Drop this once archiver
-  # (through @arts/wp-plugin-tooling) picks readdir-glob 4 up.
-  'readdir-glob@3>minimatch': ^11.0.8
