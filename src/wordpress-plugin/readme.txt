@@ -21,9 +21,13 @@ One thing it is not: a static cursor image swapper. If you want to replace the p
 
 Live demos and developer documentation: https://artkrsk.github.io/cursor-follower-for-elementor/
 
-= ✅ Used in Velum and Trigger themes =
+= ✅ Used in these themes =
 
-Velum, my portfolio theme for architects and studios, uses this plugin for its custom cursor. Trigger, my AJAX portfolio theme, installs it during setup for its cursor. [Velum's page](https://artemsemkin.com/themes/velum/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=cursor-follower-for-elementor) and [Trigger's page](https://artemsemkin.com/themes/trigger/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=cursor-follower-for-elementor) have live demos to try it.
+These portfolio themes get their custom cursor from this plugin. Each has a live demo:
+
+* **[Velum](https://artemsemkin.com/themes/velum/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=cursor-follower-for-elementor)**: for architects and interior designers
+* **[Trigger](https://artemsemkin.com/themes/trigger/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=cursor-follower-for-elementor)**: for photographers and filmmakers
+* **[Asli](https://artemsemkin.com/themes/asli/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=cursor-follower-for-elementor)**: for photographers and creative studios
 
 = The effects =
 
